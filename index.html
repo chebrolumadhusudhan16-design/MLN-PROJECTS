@@ -55,6 +55,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  .v2d .swipe{visibility:hidden}
  .v2d .isoBox>img,.v2d .isoBox>video{opacity:0}
 }
+.plans .pgrid{align-items:center}
 </style>
 </head>
 <body>
@@ -291,11 +292,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <section class="band plans" id="plans">
   <div class="wrap">
-    <div class="rv"><div class="rule"></div><h2>Floor plans.</h2><p class="lead">Every floor as drawn, with each room's size. Tap a plan to see it full screen, or jump into the same floor in 3D.</p></div>
+    <div class="rv"><div class="rule"></div><h2>Floor plans.</h2><p class="lead">Every floor as drawn. Tap a plan to see it full screen, or jump into the same floor in 3D.</p></div>
     <div class="ptabs" id="ptabs" role="tablist"></div>
     <div class="pgrid">
       <div class="pimg" id="pimg" role="button" tabindex="0" aria-label="Open floor plan full screen"><img id="pimgI" alt=""><span class="zoom">Tap to enlarge</span></div>
-      <div class="pinfo"><p class="k" id="piK"></p><h3 id="piN"></h3><div class="chips" id="piC"></div><div class="psched" id="piS"></div>
+      <div class="pinfo"><p class="k" id="piK"></p><h3 id="piN"></h3><div class="chips" id="piC"></div>
         <div class="prow"><button class="btn" id="pi3d">View this floor in 3D</button><a class="btn line" href="#enquire">Book a visit</a></div>
         <p class="pnote" id="piNote"></p></div>
     </div>
@@ -600,7 +601,7 @@ function playTr(k){const v=$('#isoV');$('#iso').classList.remove('tagsin');v.cla
  v.onended=fin;v.onerror=fin;setTimeout(fin,9000);v.src='video/'+TRV[k];v.currentTime=0;v.play().then(()=>v.classList.add('on')).catch(fin)}
 const PHONE=matchMedia('(max-width:760px)');
 function centreIso(){const sc=$('#isoScroll');if(PHONE.matches)requestAnimationFrame(()=>sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2)}
-function showIso(k){setV('3d');$('#p2dI').src='img/'+FLO[k].plan+(PHONE.matches?'':'-l')+'.webp';setTimeout(centreIso,60);$('#p2dI').alt=FLO[k].n+' floor plan';document.querySelector('.legend').style.visibility=k==='g'?'hidden':'';const src=ISOV[k],pins=ISOP[k];const ft=FT[k];$('#ftK').textContent=ft[0];$('#ftN').textContent=cur.n;$('#ftC').innerHTML=ft[1].map(c=>`<span>${esc(c)}</span>`).join('');$('#isoI').src='img/'+src+'.webp';$('#isoI').alt=cur.n+', photoreal 3D cutaway';
+function showIso(k){setV('3d');$('#p2dI').src='img/'+FLO[k].plan+(PHONE.matches?'':'-l')+'.webp?v=1220';setTimeout(centreIso,60);$('#p2dI').alt=FLO[k].n+' floor plan';document.querySelector('.legend').style.visibility=k==='g'?'hidden':'';const src=ISOV[k],pins=ISOP[k];const ft=FT[k];$('#ftK').textContent=ft[0];$('#ftN').textContent=cur.n;$('#ftC').innerHTML=ft[1].map(c=>`<span>${esc(c)}</span>`).join('');$('#isoI').src='img/'+src+'.webp';$('#isoI').alt=cur.n+', photoreal 3D cutaway';
  isoList=pins.filter(p=>p[1]).map(p=>[p[5]||'',p[0],p[4],p[1]]);
  $('#isoPins').innerHTML=pins.map(p=>`<button class="tg ${p[5]||''}" style="left:${p[2]}%;top:${p[3]}%" ${p[1]?'data-img="'+p[1]+'"':''} aria-label="${esc(p[0])}, ${esc(p[4])}"><b class="icl" style="gap:5px;font-weight:500">${IC(RI(p[0]))}${esc(p[0])}</b><span>${esc(p[4])}</span></button>`).join('')}
 $('#isoPins').addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b||!b.dataset.img)return;const all=[...$('#isoPins').children].filter(x=>x.dataset.img);openPhoto(isoList,all.indexOf(b),cur.n)});
@@ -659,9 +660,8 @@ window.__plan={show(k,f){FG.clear();FG.add(buildFloor(k));P=f.P;size();const[p,t
 {const PT=[['g','Ground floor'],['1','First floor'],['2','Second floor'],['3','Third floor'],['4','Fourth floor'],['5','Fifth floor']];
  let pk='1';const tb=r=>`<table>${r.map(([,a,b])=>`<tr><td><span class="icl">${IC(RI(a))}${esc(a)}</span></td><td>${esc(b)}</td></tr>`).join('')}</table>`;
  function showPlan(k){pk=k;const f=FLO[k],src=FLO[SRC[k]||k];$('#ptabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
-  const im=$('#pimgI');im.style.opacity=0;setTimeout(()=>{im.src='img/'+f.plan+'.webp';im.alt=f.n+' floor plan, West Road';im.onload=()=>im.style.opacity=1},200);
+  const im=$('#pimgI');im.style.opacity=0;setTimeout(()=>{im.src='img/'+f.plan+'.webp?v=1220';im.alt=f.n+' floor plan, West Road';im.onload=()=>im.style.opacity=1},200);
   $('#piK').textContent=FT[k][0];$('#piN').textContent=f.n;$('#piC').innerHTML=FT[k][1].map(c=>`<span>${esc(c)}</span>`).join('');
-  const P=src.P;$('#piS').innerHTML=k==='g'?`<div><h4><span>Arrival and services</span></h4>${tb(P)}</div>`:`<div><h4><span>LHS home</span><span>1,485 sq ft</span></h4>${tb(P.filter(p=>p[0]==='L'))}</div><div><h4><span>RHS home</span><span>1,515 sq ft</span></h4>${tb(P.filter(p=>p[0]==='R'))}</div>`;
   $('#piNote').textContent=SRC[k]?`Duplex B: same layout and sizes as Duplex A on the ${FLO[SRC[k]].n.toLowerCase()}.`:''}
  $('#ptabs').innerHTML=PT.map(([k,n])=>`<button role="tab" data-k="${k}">${n}</button>`).join('');
  $('#ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showPlan(b.dataset.k)});
@@ -739,7 +739,7 @@ gal.addEventListener('click',e=>{const f=e.target.closest('figure');if(f)openLB(
 /* ---------- lightbox ---------- */
 const lb=$('#lb');let L=[],li=0,lastF=null;
 function openLB(list,i){L=list;li=i;lastF=document.activeElement;lbShow();lb.classList.add('on');document.body.style.overflow='hidden';$('#lbX').focus()}
-function lbShow(){$('#lbI').src='img/'+L[li][0]+'.webp';$('#lbI').alt=L[li][1];$('#lbC').textContent=L[li][1];$('#lbP').hidden=$('#lbN').hidden=L.length<2}
+function lbShow(){$('#lbI').src='img/'+L[li][0]+'.webp'+(/^plan-/.test(L[li][0])?'?v=1220':'');$('#lbI').alt=L[li][1];$('#lbC').textContent=L[li][1];$('#lbP').hidden=$('#lbN').hidden=L.length<2}
 const lbGo=d=>{li=(li+d+L.length)%L.length;lbShow()};
 const lbClose=()=>{lb.classList.remove('on');document.body.style.overflow='';lastF&&lastF.focus()};
 $('#lbP').addEventListener('click',()=>lbGo(-1));$('#lbN').addEventListener('click',()=>lbGo(1));$('#lbX').addEventListener('click',lbClose);
