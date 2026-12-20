@@ -70,6 +70,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .poi .dim{opacity:.35}
 .rt path{fill:none;stroke:#f5f0e7;stroke-width:3;stroke-linecap:round;stroke-dasharray:6 8;animation:rt 1s linear infinite}
 @keyframes rt{to{stroke-dashoffset:-28}}
+.chips .side{font:inherit;font-size:14px;color:inherit;background:rgba(10,31,25,.55);border:1px solid rgba(228,203,147,.55);border-radius:999px;padding:6px 13px 6px 11px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:34px;transition:background .25s,border-color .25s,color .25s}
+.chips .side::before{content:"";width:9px;height:9px;border-radius:50%;background:#c8a45a}.chips .side.R::before{background:#8fb196}
+.chips .side:hover,.chips .side:focus-visible{border-color:var(--gold);background:rgba(200,164,90,.18)}
+.chips .side[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--g2)}.chips .side[aria-pressed=true]::before{background:var(--g2)}
+.pinfo .chips .side{background:rgba(255,255,255,.06)}.pinfo .chips .side[aria-pressed=true]{background:var(--gold)}
+.shint{font-size:13.5px;color:#b9b2a2;margin:-12px 0 0}
+#pimg::after{content:"";position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:999px;background:var(--gold);color:var(--g2);font-size:13px;font-weight:500;opacity:0;transition:opacity .3s;pointer-events:none}
+#pimg[data-side=L]::after{content:"LHS home · 1,485 sq ft";opacity:1}
+#pimg[data-side=R]::after{content:"RHS home · 1,515 sq ft";opacity:1;top:auto;bottom:52px}
+.hl{position:absolute;pointer-events:none;border-radius:6px;border:3px solid #f0d28a;opacity:0;transition:opacity .35s,left .45s,top .45s,width .45s,height .45s;z-index:5;
+ box-shadow:0 0 0 1px rgba(255,236,190,.6),0 0 22px 6px rgba(232,196,110,.75),0 0 70px 16px rgba(232,196,110,.35),inset 0 0 26px 4px rgba(255,214,130,.45);background:radial-gradient(ellipse at center,rgba(255,226,160,.10),rgba(255,226,160,0) 70%)}
+.hl.on{opacity:1;animation:hlp 2.4s ease-in-out infinite}
+@keyframes hlp{50%{box-shadow:0 0 0 1px rgba(255,236,190,.8),0 0 30px 9px rgba(232,196,110,.9),0 0 90px 22px rgba(232,196,110,.45),inset 0 0 34px 6px rgba(255,214,130,.55)}}
+#iso[data-side=L] .tg.L,#iso[data-side=R] .tg.R{box-shadow:0 0 0 2px #e9c97a,0 0 18px 4px rgba(232,196,110,.7);z-index:6}
 </style>
 </head>
 <body>
@@ -226,7 +240,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="ex" id="ex"><div class="exw" id="exw"><img id="exI" src="img/hero.webp" alt="The MLN residence at Aparna Palm Grove at blue hour: stilt parking, five floors with lit balconies, a sage facade with a glowing fluted teak panel and a rooftop pergola" fetchpriority="high"><video id="exV" muted playsinline loop preload="none" aria-hidden="true"></video><div class="bands" id="bands"></div></div></div>
   <div class="planbg"></div>
   <canvas id="gl" aria-label="Interactive 3D model of the selected floor"></canvas>
-  <div class="iso" id="iso"><div class="ftitle"><p class="k" id="ftK"></p><h2 id="ftN"></h2><div class="chips" id="ftC"></div></div><div class="isoScroll" id="isoScroll"><div class="isoBox" id="isoBox"><img id="isoI" alt=""><video id="isoV" muted playsinline preload="auto" aria-hidden="true"></video><div class="p2d"><img id="p2dI" alt=""></div><div id="isoPins"></div></div></div><p class="swipe" aria-hidden="true">Swipe to explore the floor</p></div>
+  <div class="iso" id="iso"><div class="ftitle"><p class="k" id="ftK"></p><h2 id="ftN"></h2><div class="chips" id="ftC"></div></div><div class="isoScroll" id="isoScroll"><div class="isoBox" id="isoBox"><img id="isoI" alt=""><video id="isoV" muted playsinline preload="auto" aria-hidden="true"></video><div class="p2d"><img id="p2dI" alt=""><i class="hl" id="hlD" aria-hidden="true"></i></div><div id="isoPins"></div></div></div><p class="swipe" aria-hidden="true">Swipe to explore the floor</p></div>
   <div class="hc">
     <h1>Contemporary <em>duplex</em> living in Kompally.</h1>
     <p>A refined residence at Aparna Palm Grove, designed around light, space and Vastu. Hover a floor, or tap one, to step inside.</p>
@@ -309,8 +323,8 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="rv"><div class="rule"></div><h2>Floor plans.</h2><p class="lead">Every floor as drawn. Tap a plan to see it full screen, or jump into the same floor in 3D.</p></div>
     <div class="ptabs" id="ptabs" role="tablist"></div>
     <div class="pgrid">
-      <div class="pimg" id="pimg" role="button" tabindex="0" aria-label="Open floor plan full screen"><img id="pimgI" alt=""><span class="zoom">Tap to enlarge</span></div>
-      <div class="pinfo"><p class="k" id="piK"></p><h3 id="piN"></h3><div class="chips" id="piC"></div>
+      <div class="pimg" id="pimg" role="button" tabindex="0" aria-label="Open floor plan full screen"><img id="pimgI" alt=""><i class="hl" id="hlP" aria-hidden="true"></i><span class="zoom">Tap to enlarge</span></div>
+      <div class="pinfo"><p class="k" id="piK"></p><h3 id="piN"></h3><div class="chips" id="piC"></div><p class="shint" id="piH">Tap LHS or RHS to see that home on the plan.</p>
         <div class="prow"><button class="btn" id="pi3d">View this floor in 3D</button><a class="btn line" href="#enquire">Book a visit</a></div>
         <p class="pnote" id="piNote"></p></div>
     </div>
@@ -636,13 +650,33 @@ function playTr(k){const v=$('#isoV');$('#iso').classList.remove('tagsin');v.cla
  let done=false;const fin=()=>{if(done)return;done=true;v.classList.remove('on');revealTags()};
  v.onended=fin;v.onerror=fin;setTimeout(fin,9000);v.src='video/'+TRV[k];v.currentTime=0;v.play().then(()=>v.classList.add('on')).catch(fin)}
 const PHONE=matchMedia('(max-width:760px)');
+function chipH(c){const m=/^(LHS|RHS)\b/.exec(c);return m?`<button type="button" class="side ${m[1][0]}" data-s="${m[1][0]}" aria-pressed="false" title="Highlight the ${m[1]} home">${esc(c)}</button>`:`<span>${esc(c)}</span>`}
+const LOCK={};
+// glow frame around one home: plan area runs y 2%-93.5%, x 3%-97%; the shared landing sits at 44.6%-51.4%
+function placeHL(imgSel,hlSel,s,land){const im=document.querySelector(imgSel),h=document.querySelector(hlSel);if(!im||!h)return;
+ if(!s||!im.naturalWidth||!im.offsetWidth){h.classList.remove('on');return}
+ const par=h.parentElement.getBoundingClientRect(),r=im.getBoundingClientRect(),cs=getComputedStyle(im);
+ let w=r.width,hh=r.height,x=r.left-par.left,y=r.top-par.top;
+ if(cs.objectFit==='contain'){const k=Math.min(w/im.naturalWidth,hh/im.naturalHeight),iw=im.naturalWidth*k,ih=im.naturalHeight*k;x+=(w-iw)/2;y+=(hh-ih)/2;w=iw;hh=ih}
+ const a=s==='L'?[.022,.446]:[.514,.935],b=[.03,.97];
+ const [x0,x1,y0,y1]=land?[a[0],a[1],1-b[1],1-b[0]]:[b[0],b[1],a[0],a[1]];
+ Object.assign(h.style,{left:x+x0*w+'px',top:y+y0*hh+'px',width:(x1-x0)*w+'px',height:(y1-y0)*hh+'px'});h.classList.add('on')}
+addEventListener('resize',()=>{for(const t of ['#iso','#pimg'])setSide(t,null)});
+function setSide(sel,s,lock){const el=document.querySelector(sel);if(!el)return;if(lock)LOCK[sel]=s;s=s||LOCK[sel]||null;
+ if(s)el.dataset.side=s;else delete el.dataset.side;
+ placeHL(sel==='#iso'?'#p2dI':'#pimgI',sel==='#iso'?'#hlD':'#hlP',s,sel==='#iso'&&!PHONE.matches);
+ const box=sel==='#iso'?'#ftC':'#piC';document.querySelectorAll(box+' .side').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===LOCK[sel]))}
+[['#ftC','#iso'],['#piC','#pimg']].forEach(([c,t])=>{const el=document.querySelector(c);
+ el.addEventListener('click',e=>{const b=e.target.closest('.side');if(!b)return;e.stopPropagation();setSide(t,LOCK[t]===b.dataset.s?null:b.dataset.s,1);if(!LOCK[t])setSide(t,null)});
+ el.addEventListener('mouseover',e=>{const b=e.target.closest('.side');if(b)setSide(t,b.dataset.s)});
+ el.addEventListener('mouseleave',()=>setSide(t,null))});
 function centreIso(){const sc=$('#isoScroll');if(PHONE.matches)requestAnimationFrame(()=>sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2)}
-function showIso(k){setV('3d');$('#p2dI').src='img/'+FLO[k].plan+(PHONE.matches?'':'-l')+'.webp?v=1220';setTimeout(centreIso,60);$('#p2dI').alt=FLO[k].n+' floor plan';document.querySelector('.legend').style.visibility=k==='g'?'hidden':'';const src=ISOV[k],pins=ISOP[k];const ft=FT[k];$('#ftK').textContent=ft[0];$('#ftN').textContent=cur.n;$('#ftC').innerHTML=ft[1].map(c=>`<span>${esc(c)}</span>`).join('');$('#isoI').src='img/'+src+'.webp';$('#isoI').alt=cur.n+', photoreal 3D cutaway';
+function showIso(k){setV('3d');$('#p2dI').src='img/'+FLO[k].plan+(PHONE.matches?'':'-l')+'.webp?v=1220';setTimeout(centreIso,60);$('#p2dI').alt=FLO[k].n+' floor plan';$('#p2dI').onload=()=>setSide('#iso',null);document.querySelector('.legend').style.visibility=k==='g'?'hidden':'';const src=ISOV[k],pins=ISOP[k];const ft=FT[k];$('#ftK').textContent=ft[0];$('#ftN').textContent=cur.n;$('#ftC').innerHTML=ft[1].map(chipH).join('');setSide('#iso',null,1);$('#isoI').src='img/'+src+'.webp';$('#isoI').alt=cur.n+', photoreal 3D cutaway';
  isoList=pins.filter(p=>p[1]).map(p=>[p[5]||'',p[0],p[4],p[1]]);
  $('#isoPins').innerHTML=pins.map(p=>`<button class="tg ${p[5]||''}" style="left:${p[2]}%;top:${p[3]}%" ${p[1]?'data-img="'+p[1]+'"':''} aria-label="${esc(p[0])}, ${esc(p[4])}"><b class="icl" style="gap:5px;font-weight:500">${IC(RI(p[0]))}${esc(p[0])}</b><span>${esc(p[4])}</span></button>`).join('')}
 $('#isoPins').addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b||!b.dataset.img)return;const all=[...$('#isoPins').children].filter(x=>x.dataset.img);openPhoto(isoList,all.indexOf(b),cur.n)});
 $('#dtog').addEventListener('click',()=>stage.classList.toggle('drawer'));
-function setV(v){$('#iso').classList.toggle('v2d',v==='2d');$('#vtog').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+function setV(v){$('#iso').classList.toggle('v2d',v==='2d');setTimeout(()=>setSide('#iso',null),80);$('#vtog').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
 $('#vtog').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setV(b.dataset.v)});
 $('#p2dI').addEventListener('click',()=>openLB([[cur.plan,cur.n+' plan · West Road']],0));
 function set3D(on){stage.classList.toggle('m3d',on);$('#pIso').textContent=on?'Photoreal 3D view':'Interactive 3D model';if(on&&window.__plan)__plan.show(SRC[curK]||curK,cur);else if(window.__plan)__plan.stop()}
@@ -696,8 +730,8 @@ window.__plan={show(k,f){FG.clear();FG.add(buildFloor(k));P=f.P;size();const[p,t
 {const PT=[['g','Ground floor'],['1','First floor'],['2','Second floor'],['3','Third floor'],['4','Fourth floor'],['5','Fifth floor']];
  let pk='1';const tb=r=>`<table>${r.map(([,a,b])=>`<tr><td><span class="icl">${IC(RI(a))}${esc(a)}</span></td><td>${esc(b)}</td></tr>`).join('')}</table>`;
  function showPlan(k){pk=k;const f=FLO[k],src=FLO[SRC[k]||k];$('#ptabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
-  const im=$('#pimgI');im.style.opacity=0;setTimeout(()=>{im.src='img/'+f.plan+'.webp?v=1220';im.alt=f.n+' floor plan, West Road';im.onload=()=>im.style.opacity=1},200);
-  $('#piK').textContent=FT[k][0];$('#piN').textContent=f.n;$('#piC').innerHTML=FT[k][1].map(c=>`<span>${esc(c)}</span>`).join('');
+  const im=$('#pimgI');im.style.opacity=0;setTimeout(()=>{im.src='img/'+f.plan+'.webp?v=1220';im.alt=f.n+' floor plan, West Road';im.onload=()=>{im.style.opacity=1;setSide('#pimg',null)}},200);
+  $('#piK').textContent=FT[k][0];$('#piN').textContent=f.n;$('#piC').innerHTML=FT[k][1].map(chipH).join('');setSide('#pimg',null,1);
   $('#piNote').textContent=SRC[k]?`Duplex B: same layout and sizes as Duplex A on the ${FLO[SRC[k]].n.toLowerCase()}.`:''}
  $('#ptabs').innerHTML=PT.map(([k,n])=>`<button role="tab" data-k="${k}">${n}</button>`).join('');
  $('#ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showPlan(b.dataset.k)});
