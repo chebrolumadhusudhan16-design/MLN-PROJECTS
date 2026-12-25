@@ -79,7 +79,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #pimg::after{content:"";position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:999px;background:var(--gold);color:var(--g2);font-size:13px;font-weight:500;opacity:0;transition:opacity .3s;pointer-events:none}
 #pimg[data-side=L]::after{content:"LHS home · 1,485 sq ft";opacity:1}
 #pimg[data-side=R]::after{content:"RHS home · 1,515 sq ft";opacity:1;top:auto;bottom:52px}
-.hl{position:absolute;pointer-events:none;border-radius:6px;border:3px solid #f0d28a;opacity:0;transition:opacity .35s,left .45s,top .45s,width .45s,height .45s;z-index:5;
+.hl{position:absolute;margin:0!important;pointer-events:none;border-radius:6px;border:3px solid #f0d28a;opacity:0;transition:opacity .35s,left .45s,top .45s,width .45s,height .45s;z-index:5;
  box-shadow:0 0 0 1px rgba(255,236,190,.6),0 0 22px 6px rgba(232,196,110,.75),0 0 70px 16px rgba(232,196,110,.35),inset 0 0 26px 4px rgba(255,214,130,.45);background:radial-gradient(ellipse at center,rgba(255,226,160,.10),rgba(255,226,160,0) 70%)}
 .hl.on{opacity:1;animation:hlp 2.4s ease-in-out infinite}
 @keyframes hlp{50%{box-shadow:0 0 0 1px rgba(255,236,190,.8),0 0 30px 9px rgba(232,196,110,.9),0 0 90px 22px rgba(232,196,110,.45),inset 0 0 34px 6px rgba(255,214,130,.55)}}
@@ -662,10 +662,11 @@ const LOCK={};
 // glow frame around one home: plan area runs y 2%-93.5%, x 3%-97%; the shared landing sits at 44.6%-51.4%
 function placeHL(imgSel,hlSel,s,land){const im=document.querySelector(imgSel),h=document.querySelector(hlSel);if(!im||!h)return;
  if(!s||!im.naturalWidth||!im.offsetWidth){h.classList.remove('on');return}
- const par=h.parentElement.getBoundingClientRect(),r=im.getBoundingClientRect(),cs=getComputedStyle(im);
+ const op=h.offsetParent||h.parentElement,pr=op.getBoundingClientRect(),par={left:pr.left+op.clientLeft,top:pr.top+op.clientTop},r=im.getBoundingClientRect(),cs=getComputedStyle(im);
  let w=r.width,hh=r.height,x=r.left-par.left,y=r.top-par.top;
  if(cs.objectFit==='contain'){const k=Math.min(w/im.naturalWidth,hh/im.naturalHeight),iw=im.naturalWidth*k,ih=im.naturalHeight*k;x+=(w-iw)/2;y+=(hh-ih)/2;w=iw;hh=ih}
- const a=s==='L'?[.022,.446]:[.514,.935],b=[.03,.97];
+ const pk2=(/plan-(\w)/.exec(im.src)||[])[1],nw=/[2345]/.test(pk2||'');
+ const a=nw?(s==='L'?[.015,.448]:[.508,.925]):(s==='L'?[.022,.446]:[.514,.935]),b=nw?[.01,.965]:[.03,.97];
  const [x0,x1,y0,y1]=land?[a[0],a[1],1-b[1],1-b[0]]:[b[0],b[1],a[0],a[1]];
  Object.assign(h.style,{left:x+x0*w+'px',top:y+y0*hh+'px',width:(x1-x0)*w+'px',height:(y1-y0)*hh+'px'});h.classList.add('on')}
 addEventListener('resize',()=>{for(const t of ['#iso','#pimg'])setSide(t,null)});
@@ -678,12 +679,12 @@ function setSide(sel,s,lock){const el=document.querySelector(sel);if(!el)return;
  el.addEventListener('mouseover',e=>{const b=e.target.closest('.side');if(b)setSide(t,b.dataset.s)});
  el.addEventListener('mouseleave',()=>setSide(t,null))});
 function centreIso(){const sc=$('#isoScroll');if(PHONE.matches)requestAnimationFrame(()=>sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2)}
-function showIso(k){setV('3d');$('#p2dI').src='img/'+FLO[k].plan+(PHONE.matches?'':'-l')+'.webp?v=1224';setTimeout(centreIso,60);$('#p2dI').alt=FLO[k].n+' floor plan';$('#p2dI').onload=()=>setSide('#iso',null);document.querySelector('.legend').style.visibility=k==='g'?'hidden':'';const src=ISOV[k],pins=ISOP[k];const ft=FT[k];$('#ftK').textContent=ft[0];$('#ftN').textContent=cur.n;$('#ftC').innerHTML=ft[1].map(chipH).join('');setSide('#iso',null,1);$('#isoI').src='img/'+src+'.webp';$('#isoI').alt=cur.n+', photoreal 3D cutaway';
+function showIso(k){setV('3d');$('#p2dI').src='img/'+FLO[k].plan+(PHONE.matches?'':'-l')+'.webp?v=1225b';setTimeout(centreIso,60);$('#p2dI').alt=FLO[k].n+' floor plan';$('#p2dI').onload=()=>setSide('#iso',null);document.querySelector('.legend').style.visibility=k==='g'?'hidden':'';const src=ISOV[k],pins=ISOP[k];const ft=FT[k];$('#ftK').textContent=ft[0];$('#ftN').textContent=cur.n;$('#ftC').innerHTML=ft[1].map(chipH).join('');setSide('#iso',null,1);$('#isoI').src='img/'+src+'.webp';$('#isoI').alt=cur.n+', photoreal 3D cutaway';
  isoList=pins.filter(p=>p[1]).map(p=>[p[5]||'',p[0],p[4],p[1]]);
  $('#isoPins').innerHTML=pins.map(p=>`<button class="tg ${p[5]||''}" style="left:${p[2]}%;top:${p[3]}%" ${p[1]?'data-img="'+p[1]+'"':''} aria-label="${esc(p[0])}, ${esc(p[4])}"><b class="icl" style="gap:5px;font-weight:500">${IC(RI(p[0]))}${esc(p[0])}</b><span>${esc(p[4])}</span></button>`).join('')}
 $('#isoPins').addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b||!b.dataset.img)return;const all=[...$('#isoPins').children].filter(x=>x.dataset.img);openPhoto(isoList,all.indexOf(b),cur.n)});
 $('#dtog').addEventListener('click',()=>stage.classList.toggle('drawer'));
-function setV(v){$('#iso').classList.toggle('v2d',v==='2d');setTimeout(()=>setSide('#iso',null),80);$('#vtog').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+function setV(v){$('#iso').classList.toggle('v2d',v==='2d');setTimeout(()=>setSide('#iso',null),80);setTimeout(()=>setSide('#iso',null),750);$('#vtog').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
 $('#vtog').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setV(b.dataset.v)});
 $('#p2dI').addEventListener('click',()=>openLB([[cur.plan,cur.n+' plan · West Road']],0));
 function set3D(on){stage.classList.toggle('m3d',on);$('#pIso').textContent=on?'Photoreal 3D view':'Interactive 3D model';if(on&&window.__plan)__plan.show(SRC[curK]||curK,cur);else if(window.__plan)__plan.stop()}
@@ -737,7 +738,7 @@ window.__plan={show(k,f){FG.clear();FG.add(buildFloor(k));P=f.P;size();const[p,t
 {const PT=[['g','Ground floor'],['1','First floor'],['2','Second floor'],['3','Third floor'],['4','Fourth floor'],['5','Fifth floor']];
  let pk='1';const tb=r=>`<table>${r.map(([,a,b])=>`<tr><td><span class="icl">${IC(RI(a))}${esc(a)}</span></td><td>${esc(b)}</td></tr>`).join('')}</table>`;
  function showPlan(k){pk=k;const f=FLO[k],src=FLO[SRC[k]||k];$('#ptabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
-  const im=$('#pimgI');im.style.opacity=0;setTimeout(()=>{im.src='img/'+f.plan+'.webp?v=1224';im.alt=f.n+' floor plan, West Road';im.onload=()=>{im.style.opacity=1;setSide('#pimg',null)}},200);
+  const im=$('#pimgI');im.style.opacity=0;setTimeout(()=>{im.src='img/'+f.plan+'.webp?v=1225b';im.alt=f.n+' floor plan, West Road';im.onload=()=>{im.style.opacity=1;setSide('#pimg',null)}},200);
   $('#piK').textContent=FT[k][0];$('#piN').textContent=f.n;$('#piC').innerHTML=FT[k][1].map(chipH).join('');setSide('#pimg',null,1);
   const DB={'2':'Duplex A · lower level','3':'Duplex A · upper level','4':'Duplex B · lower level','5':'Duplex B · upper level'};$('#pDup').textContent=DB[k]||'';$('#pDup').hidden=!DB[k];
   $('#piNote').textContent=SRC[k]?`Duplex B: same layout and sizes as Duplex A on the ${FLO[SRC[k]].n.toLowerCase()}.`:''}
@@ -818,7 +819,7 @@ gal.addEventListener('click',e=>{const f=e.target.closest('figure');if(f)openLB(
 /* ---------- lightbox ---------- */
 const lb=$('#lb');let L=[],li=0,lastF=null;
 function openLB(list,i){L=list;li=i;lastF=document.activeElement;lbShow();lb.classList.add('on');document.body.style.overflow='hidden';$('#lbX').focus()}
-function lbShow(){$('#lbI').src='img/'+L[li][0]+'.webp'+(/^plan-/.test(L[li][0])?'?v=1224':'');$('#lbI').alt=L[li][1];$('#lbC').textContent=L[li][1];$('#lbP').hidden=$('#lbN').hidden=L.length<2}
+function lbShow(){$('#lbI').src='img/'+L[li][0]+'.webp'+(/^plan-/.test(L[li][0])?'?v=1225b':'');$('#lbI').alt=L[li][1];$('#lbC').textContent=L[li][1];$('#lbP').hidden=$('#lbN').hidden=L.length<2}
 const lbGo=d=>{li=(li+d+L.length)%L.length;lbShow()};
 const lbClose=()=>{lb.classList.remove('on');document.body.style.overflow='';lastF&&lastF.focus()};
 $('#lbP').addEventListener('click',()=>lbGo(-1));$('#lbN').addEventListener('click',()=>lbGo(1));$('#lbX').addEventListener('click',lbClose);
