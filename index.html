@@ -84,6 +84,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hl.on{opacity:1;animation:hlp 2.4s ease-in-out infinite}
 @keyframes hlp{50%{box-shadow:0 0 0 1px rgba(255,236,190,.8),0 0 30px 9px rgba(232,196,110,.9),0 0 90px 22px rgba(232,196,110,.45),inset 0 0 34px 6px rgba(255,214,130,.55)}}
 #iso[data-side=L] .tg.L,#iso[data-side=R] .tg.R{box-shadow:0 0 0 2px #e9c97a,0 0 18px 4px rgba(232,196,110,.7);z-index:6}
+.kick{margin:4px 0 14px;font-size:20px;font-weight:500;color:#9a7a36;letter-spacing:.03em}
+.dnote{max-width:760px;margin:22px 0 0;padding:12px 16px;border-left:3px solid var(--gold);background:rgba(200,164,90,.10);border-radius:0 10px 10px 0;font-size:15px;color:#e8e1d2}
+.dnote b{color:var(--gold2);font-weight:500}
+.ptabs{align-items:flex-end}
+.dgrp{display:inline-flex;flex-direction:column;gap:6px;padding:8px 8px 0;border:1px dashed rgba(228,203,147,.45);border-bottom:0;border-radius:14px 14px 0 0}
+.dgrp small{font-size:12.5px;color:var(--gold2);padding-left:6px}.dgrp>span{display:flex;gap:8px;flex-wrap:wrap}
+.pdup{position:absolute;right:12px;top:12px;z-index:4;padding:7px 14px;border-radius:999px;background:var(--g2);color:var(--gold2);border:1px solid var(--gold);font-size:13.5px;font-weight:500;pointer-events:none}
 </style>
 </head>
 <body>
@@ -123,7 +130,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ex{position:absolute;inset:0;overflow:hidden}
 .exw{position:absolute;transform-origin:50% 50%;transition:transform 1.15s cubic-bezier(.6,0,.2,1),filter 1.15s}
 .exw img,.exw video{position:absolute;inset:0;width:100%;height:100%;display:block}
-.exw video{opacity:0;transition:opacity 1.2s}.exw video.on{opacity:1}
+.exw video{opacity:0;transition:opacity 1.8s}.exw video.on{opacity:1}
 .stage.zoom .exw{filter:brightness(.7)}
 .stage:not(.tower):not(.zoom) .ex{visibility:hidden}
 .bands{position:absolute;inset:0}
@@ -321,9 +328,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="band plans" id="plans">
   <div class="wrap">
     <div class="rv"><div class="rule"></div><h2>Floor plans.</h2><p class="lead">Every floor as drawn. Tap a plan to see it full screen, or jump into the same floor in 3D.</p></div>
-    <div class="ptabs" id="ptabs" role="tablist"></div>
+    <p class="dnote"><b>Duplex homes:</b> the 2nd and 3rd floors form Duplex A, and the 4th and 5th floors form Duplex B. Each home spans two floors, linked by its own internal stair.</p><div class="ptabs" id="ptabs" role="tablist"></div>
     <div class="pgrid">
-      <div class="pimg" id="pimg" role="button" tabindex="0" aria-label="Open floor plan full screen"><img id="pimgI" alt=""><i class="hl" id="hlP" aria-hidden="true"></i><span class="zoom">Tap to enlarge</span></div>
+      <div class="pimg" id="pimg" role="button" tabindex="0" aria-label="Open floor plan full screen"><img id="pimgI" alt=""><span class="pdup" id="pDup" hidden></span><i class="hl" id="hlP" aria-hidden="true"></i><span class="zoom">Tap to enlarge</span></div>
       <div class="pinfo"><p class="k" id="piK"></p><h3 id="piN"></h3><div class="chips" id="piC"></div><p class="shint" id="piH">Tap LHS or RHS to see that home on the plan.</p>
         <div class="prow"><button class="btn" id="pi3d">View this floor in 3D</button><a class="btn line" href="#enquire">Book a visit</a></div>
         <p class="pnote" id="piNote"></p></div>
@@ -403,7 +410,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <section class="band specs" id="specs">
   <div class="wrap sp">
-    <div class="rv"><div class="rule"></div><h2>Built with names you know.</h2><p class="lead">From RMC M30 slabs and UltraTech cement to Parryware fittings and Legrand switches, every specification is listed openly.</p></div>
+    <div class="rv"><div class="rule"></div><h2>Specifications.</h2><p class="kick">Built with names you know.</p><p class="lead">From RMC M30 slabs and UltraTech cement to Parryware fittings and Legrand switches, every specification is listed openly.</p></div>
     <dl class="rv" id="spl"></dl>
   </div>
 </section>
@@ -493,7 +500,7 @@ input,select{font:16px Jost,sans-serif;color:var(--ink);min-height:48px;padding:
   <div class="wrap">
     <div class="rv"><div class="rule"></div><h2>Visit the site with us.</h2>
       <p class="lead">Walk the floors, see the specifications on site and talk through the duplex layouts with the builders themselves.</p>
-      <div class="tel"><div class="pc"><span class="pi"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><div class="pt"><small>Sales · call or WhatsApp</small><a href="tel:+919848434310">+91&nbsp;98484&nbsp;34310</a></div><a class="wa" href="https://wa.me/919848434310" target="_blank" rel="noopener" aria-label="WhatsApp +91 98484 34310"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a></div><div class="pc"><span class="pi"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><div class="pt"><small>Site office</small><a href="tel:+916303812532">+91&nbsp;63038&nbsp;12532</a></div><a class="wa" href="https://wa.me/916303812532" target="_blank" rel="noopener" aria-label="WhatsApp +91 63038 12532"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a></div></div>
+      <div class="tel"><div class="pc"><span class="pi"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><div class="pt"><small>Sales · call or WhatsApp</small><a href="tel:+919848434310">+91&nbsp;98484&nbsp;34310</a></div><a class="wa" href="https://wa.me/919848434310" target="_blank" rel="noopener" aria-label="WhatsApp +91 98484 34310"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a></div><div class="pc"><span class="pi"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><div class="pt"><small>Sales</small><a href="tel:+919440667760">+91&nbsp;94406&nbsp;67760</a></div><a class="wa" href="https://wa.me/919440667760" target="_blank" rel="noopener" aria-label="WhatsApp +91 94406 67760"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a></div><div class="pc"><span class="pi"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><div class="pt"><small>Site office</small><a href="tel:+916303812532">+91&nbsp;63038&nbsp;12532</a></div><a class="wa" href="https://wa.me/916303812532" target="_blank" rel="noopener" aria-label="WhatsApp +91 63038 12532"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a></div></div>
       <p class="note">Call, or send the form to reach us on WhatsApp.</p>
     </div>
     <form id="form" class="rv">
@@ -524,7 +531,7 @@ footer .small{grid-column:1/-1;border-top:1px solid rgba(228,203,147,.2);padding
   <div class="wrap">
     <svg viewBox="0 0 120 92" width="84" aria-hidden="true"><path d="M8 40 L60 9 L112 40 M86 24 V13 H94 V29" fill="none" stroke="#c8a45a" stroke-width="3.2"/><text x="60" y="72" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="33" font-weight="600" fill="#c8a45a">MLN</text><text x="60" y="88" text-anchor="middle" font-family="Jost,sans-serif" font-size="10" letter-spacing="4" fill="#e4cb93">PROJECTS</text></svg>
     <div><b>Sri Malyadri Lakshmi Narasimha Constructions LLP</b>Aparna Palm Grove, Kompally, Medchal-Malkajgiri, Telangana 500014</div>
-    <div><b>Sales</b><a class="fph" href="tel:+919848434310">+91&nbsp;98484&nbsp;34310</a><br><a class="fph" href="tel:+916303812532">+91&nbsp;63038&nbsp;12532</a></div>
+    <div><b>Sales</b><a class="fph" href="tel:+919848434310">+91&nbsp;98484&nbsp;34310</a><br><a class="fph" href="tel:+919440667760">+91&nbsp;94406&nbsp;67760</a><br><a class="fph" href="tel:+916303812532">+91&nbsp;63038&nbsp;12532</a></div>
     <p class="small">All images are artistic impressions for representation only. Areas and dimensions are as per the general arrangement drawings and may vary slightly on site. Specifications are subject to availability of materials.</p>
   </div>
 </footer>
@@ -732,8 +739,10 @@ window.__plan={show(k,f){FG.clear();FG.add(buildFloor(k));P=f.P;size();const[p,t
  function showPlan(k){pk=k;const f=FLO[k],src=FLO[SRC[k]||k];$('#ptabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
   const im=$('#pimgI');im.style.opacity=0;setTimeout(()=>{im.src='img/'+f.plan+'.webp?v=1224';im.alt=f.n+' floor plan, West Road';im.onload=()=>{im.style.opacity=1;setSide('#pimg',null)}},200);
   $('#piK').textContent=FT[k][0];$('#piN').textContent=f.n;$('#piC').innerHTML=FT[k][1].map(chipH).join('');setSide('#pimg',null,1);
+  const DB={'2':'Duplex A · lower level','3':'Duplex A · upper level','4':'Duplex B · lower level','5':'Duplex B · upper level'};$('#pDup').textContent=DB[k]||'';$('#pDup').hidden=!DB[k];
   $('#piNote').textContent=SRC[k]?`Duplex B: same layout and sizes as Duplex A on the ${FLO[SRC[k]].n.toLowerCase()}.`:''}
- $('#ptabs').innerHTML=PT.map(([k,n])=>`<button role="tab" data-k="${k}">${n}</button>`).join('');
+ const ptb=([k,n])=>`<button role="tab" data-k="${k}">${n}</button>`;
+ $('#ptabs').innerHTML=PT.slice(0,2).map(ptb).join('')+`<span class="dgrp"><small>Duplex A · one home over two floors</small><span>${PT.slice(2,4).map(ptb).join('')}</span></span><span class="dgrp"><small>Duplex B · one home over two floors</small><span>${PT.slice(4,6).map(ptb).join('')}</span></span>`;
  $('#ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showPlan(b.dataset.k)});
  const openP=()=>openLB([[FLO[pk].plan,FLO[pk].n+' plan · West Road']],0);
  $('#pimg').addEventListener('click',openP);$('#pimg').addEventListener('keydown',e=>{if(e.key==='Enter')openP()});
@@ -817,7 +826,7 @@ lb.addEventListener('click',e=>{if(e.target===lb)lbClose()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbGo(1);if(e.key==='ArrowLeft')lbGo(-1)});
 
 /* ---------- specs ---------- */
-const SP=[['Foundation','R.C.C. footings with Jaya Raj steel and UltraTech cement'],['Slab','RMC M30'],['Walls','9″ external and 4.5″ internal walls in river-sand red brick, with Nagarjuna and KCP cement'],['Doors','Teakwood main door; teakwood frames for the bedrooms; flush doors elsewhere'],['Windows','UPVC windows with grills and glass'],['Flooring','4′ × 2′ vitrified tiles in the hall and bathrooms'],['Kitchen','Granite cooking platform, glazed tiles and sink'],['Toilets','EWC and wash basin, glazed tiles up to 8′ height'],['Painting','Birla Putty over plastic emulsion inside; damp-proof finish outside; enamel on windows and grills'],['Sanitary ware','Parryware taps and fittings'],['Water','RCC underground and overhead tanks, 10,000 litres'],['Electrical','Finolex wires and Legrand Mylinc switches'],['Lift','6-person capacity'],['Amenities','Parking, transformer with current meter, lift, backup generator']];
+const SP=[['Foundation','R.C.C. footings with Jaya Raj steel and UltraTech cement'],['Slab','RMC M30'],['Walls','9″ external and 4.5″ internal walls in river-sand red brick, with Nagarjuna and KCP cement'],['Doors','Teakwood main door; teakwood frames for the bedrooms; flush doors elsewhere'],['Windows','UPVC windows with grills and glass'],['Flooring','4′ × 2′ vitrified tiles in the hall, bedrooms and bathrooms'],['Kitchen','Granite cooking platform, glazed tiles and sink'],['Toilets','Parryware EWC and wash basin, glazed tiles up to 8′ height'],['Painting','Interior: Birla Putty with plastic emulsion. Exterior: damp-proof finish. Enamel on windows and grills'],['Sanitary ware','Parryware taps, wash basins and fittings'],['Water','RCC underground and overhead tanks, 10,000 litres'],['Electrical','Finolex wires and Legrand Mylinc switches'],['Lift','6-person capacity'],['Amenities','Parking, transformer with current meter, lift, backup generator for common areas']];
 const SPI={Foundation:'found',Slab:'slab',Walls:'brick',Doors:'door',Windows:'window',Flooring:'tiles',Kitchen:'kitchen',Toilets:'toilet',Painting:'paint','Sanitary ware':'tap',Water:'drop',Electrical:'bolt',Lift:'lift',Amenities:'star'};
 $('#spl').innerHTML=SP.map(([a,b])=>`<div><dt><span class="icl">${IC(SPI[a]||'star')}${esc(a)}</span></dt><dd>${esc(b)}</dd></div>`).join('');
 
