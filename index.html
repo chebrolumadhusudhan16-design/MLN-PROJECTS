@@ -666,7 +666,7 @@ function placeHL(imgSel,hlSel,s,land){const im=document.querySelector(imgSel),h=
  let w=r.width,hh=r.height,x=r.left-par.left,y=r.top-par.top;
  if(cs.objectFit==='contain'){const k=Math.min(w/im.naturalWidth,hh/im.naturalHeight),iw=im.naturalWidth*k,ih=im.naturalHeight*k;x+=(w-iw)/2;y+=(hh-ih)/2;w=iw;hh=ih}
  const pk2=(/plan-(\w)/.exec(im.src)||[])[1],nw=/[2345]/.test(pk2||'');
- const a=nw?(s==='L'?[.015,.448]:[.508,.925]):(s==='L'?[.022,.446]:[.514,.935]),b=nw?[.01,.965]:[.03,.97];
+ const a=nw?(s==='L'?[.017,.442]:[.506,.925]):(s==='L'?[.022,.446]:[.514,.935]),b=nw?[.02,.965]:[.03,.97];
  const [x0,x1,y0,y1]=land?[a[0],a[1],1-b[1],1-b[0]]:[b[0],b[1],a[0],a[1]];
  Object.assign(h.style,{left:x+x0*w+'px',top:y+y0*hh+'px',width:(x1-x0)*w+'px',height:(y1-y0)*hh+'px'});h.classList.add('on')}
 addEventListener('resize',()=>{for(const t of ['#iso','#pimg'])setSide(t,null)});
@@ -679,7 +679,7 @@ function setSide(sel,s,lock){const el=document.querySelector(sel);if(!el)return;
  el.addEventListener('mouseover',e=>{const b=e.target.closest('.side');if(b)setSide(t,b.dataset.s)});
  el.addEventListener('mouseleave',()=>setSide(t,null))});
 function centreIso(){const sc=$('#isoScroll');if(PHONE.matches)requestAnimationFrame(()=>sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2)}
-function showIso(k){setV('3d');$('#p2dI').src='img/'+FLO[k].plan+(PHONE.matches?'':'-l')+'.webp?v=1225c';setTimeout(centreIso,60);$('#p2dI').alt=FLO[k].n+' floor plan';$('#p2dI').onload=()=>setSide('#iso',null);document.querySelector('.legend').style.visibility=k==='g'?'hidden':'';const src=ISOV[k],pins=ISOP[k];const ft=FT[k];$('#ftK').textContent=ft[0];$('#ftN').textContent=cur.n;$('#ftC').innerHTML=ft[1].map(chipH).join('');setSide('#iso',null,1);$('#isoI').src='img/'+src+'.webp';$('#isoI').alt=cur.n+', photoreal 3D cutaway';
+function showIso(k){setV('3d');$('#p2dI').src='img/'+FLO[k].plan+(PHONE.matches?'':'-l')+'.webp?v=1225f';setTimeout(centreIso,60);$('#p2dI').alt=FLO[k].n+' floor plan';$('#p2dI').onload=()=>setSide('#iso',null);document.querySelector('.legend').style.visibility=k==='g'?'hidden':'';const src=ISOV[k],pins=ISOP[k];const ft=FT[k];$('#ftK').textContent=ft[0];$('#ftN').textContent=cur.n;$('#ftC').innerHTML=ft[1].map(chipH).join('');setSide('#iso',null,1);$('#isoI').src='img/'+src+'.webp';$('#isoI').alt=cur.n+', photoreal 3D cutaway';
  isoList=pins.filter(p=>p[1]).map(p=>[p[5]||'',p[0],p[4],p[1]]);
  $('#isoPins').innerHTML=pins.map(p=>`<button class="tg ${p[5]||''}" style="left:${p[2]}%;top:${p[3]}%" ${p[1]?'data-img="'+p[1]+'"':''} aria-label="${esc(p[0])}, ${esc(p[4])}"><b class="icl" style="gap:5px;font-weight:500">${IC(RI(p[0]))}${esc(p[0])}</b><span>${esc(p[4])}</span></button>`).join('')}
 $('#isoPins').addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b||!b.dataset.img)return;const all=[...$('#isoPins').children].filter(x=>x.dataset.img);openPhoto(isoList,all.indexOf(b),cur.n)});
@@ -738,7 +738,7 @@ window.__plan={show(k,f){FG.clear();FG.add(buildFloor(k));P=f.P;size();const[p,t
 {const PT=[['g','Ground floor'],['1','First floor'],['2','Second floor'],['3','Third floor'],['4','Fourth floor'],['5','Fifth floor']];
  let pk='1';const tb=r=>`<table>${r.map(([,a,b])=>`<tr><td><span class="icl">${IC(RI(a))}${esc(a)}</span></td><td>${esc(b)}</td></tr>`).join('')}</table>`;
  function showPlan(k){pk=k;const f=FLO[k],src=FLO[SRC[k]||k];$('#ptabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
-  const im=$('#pimgI');im.style.opacity=0;setTimeout(()=>{im.src='img/'+f.plan+'.webp?v=1225c';im.alt=f.n+' floor plan, West Road';im.onload=()=>{im.style.opacity=1;setSide('#pimg',null)}},200);
+  const im=$('#pimgI');im.style.opacity=0;setTimeout(()=>{im.src='img/'+f.plan+'.webp?v=1225f';im.alt=f.n+' floor plan, West Road';im.onload=()=>{im.style.opacity=1;setSide('#pimg',null)}},200);
   $('#piK').textContent=FT[k][0];$('#piN').textContent=f.n;$('#piC').innerHTML=FT[k][1].map(chipH).join('');setSide('#pimg',null,1);
   const DB={'2':'Duplex A · lower level','3':'Duplex A · upper level','4':'Duplex B · lower level','5':'Duplex B · upper level'};$('#pDup').textContent=DB[k]||'';$('#pDup').hidden=!DB[k];
   $('#piNote').textContent=SRC[k]?`Duplex B: same layout and sizes as Duplex A on the ${FLO[SRC[k]].n.toLowerCase()}.`:''}
@@ -819,7 +819,7 @@ gal.addEventListener('click',e=>{const f=e.target.closest('figure');if(f)openLB(
 /* ---------- lightbox ---------- */
 const lb=$('#lb');let L=[],li=0,lastF=null;
 function openLB(list,i){L=list;li=i;lastF=document.activeElement;lbShow();lb.classList.add('on');document.body.style.overflow='hidden';$('#lbX').focus()}
-function lbShow(){$('#lbI').src='img/'+L[li][0]+'.webp'+(/^plan-/.test(L[li][0])?'?v=1225c':'');$('#lbI').alt=L[li][1];$('#lbC').textContent=L[li][1];$('#lbP').hidden=$('#lbN').hidden=L.length<2}
+function lbShow(){$('#lbI').src='img/'+L[li][0]+'.webp'+(/^plan-/.test(L[li][0])?'?v=1225f':'');$('#lbI').alt=L[li][1];$('#lbC').textContent=L[li][1];$('#lbP').hidden=$('#lbN').hidden=L.length<2}
 const lbGo=d=>{li=(li+d+L.length)%L.length;lbShow()};
 const lbClose=()=>{lb.classList.remove('on');document.body.style.overflow='';lastF&&lastF.focus()};
 $('#lbP').addEventListener('click',()=>lbGo(-1));$('#lbN').addEventListener('click',()=>lbGo(1));$('#lbX').addEventListener('click',lbClose);
